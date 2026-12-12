@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ভর্তি ট্র্যাকার</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3eee4;--cd:#ffffffd9;--ink:#12203f;--mu:#6c7186;--ln:#e7dfcd;--go:#b07d1f;--nv:#0d1736;--so:#f1ead9;--p:#3b6cf0;--m:#8b4af0;--c:#f06a1d;--b:#18a56b;--e:#d02a85;--x:#64748b;--sh:0 18px 40px -22px #0d1736aa}
+@media(prefers-color-scheme:dark){:root{--bg:#070d1f;--cd:#111b3acc;--ink:#eef1fa;--mu:#98a2c0;--ln:#1f2d57;--go:#e6bb62;--so:#16224a}}
+*{box-sizing:border-box;margin:0}body{background:radial-gradient(60% 35% at 100% 0,#e6bb6226,transparent),radial-gradient(50% 35% at 0 40%,#3b6cf01c,transparent),var(--bg);color:var(--ink);font:15px/1.55 'Hind Siliguri',system-ui,sans-serif;padding-top:env(safe-area-inset-top)}
+.w{max-width:760px;margin:auto;padding:0 14px}main{padding-bottom:120px}main>*{animation:up .45s both}@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.hero{background:radial-gradient(90% 120% at 100% 0,#34498f,#0d1736 55%,#060b1e);color:#fff;padding:26px 0 18px;border-radius:0 0 34px 34px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;border:1px solid #e6bb6255;box-shadow:0 0 0 26px #e6bb6210,0 0 0 56px #e6bb6208}
+.hg{display:flex;gap:14px;align-items:center;position:relative}.hg>div:first-child{flex:1}
+.hero small{color:#e6bb62;letter-spacing:.2em;font-size:10.5px;font-weight:600}.hero h1{font-size:22px;line-height:1.3;margin:6px 0 12px;font-weight:700}
+.cd{display:flex;gap:7px}.cd div{flex:1;background:#ffffff12;border:1px solid #ffffff22;border-radius:14px;padding:6px 2px;text-align:center;font-size:10.5px;color:#c3cbe6;backdrop-filter:blur(8px)}.cd b{display:block;font-size:21px;color:#f1cf86;line-height:1.2}
+.ring{position:relative;width:86px;height:86px;flex:none}.ring svg{transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:7}.rb{stroke:#ffffff22}#rg{stroke:#f1cf86;stroke-linecap:round;stroke-dasharray:214;stroke-dashoffset:214;transition:.7s}.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:19px}
+.sk{margin-top:12px;font-size:12px;color:#c3cbe6;position:relative}.sk b{color:#f1cf86}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:2px;padding:6px;width:min(430px,calc(100% - 24px));background:var(--cd);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--ln);border-radius:26px;box-shadow:var(--sh);z-index:9}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;border:0;background:none;color:var(--mu);font:inherit;font-size:11px;padding:6px 0;border-radius:20px;cursor:pointer;transition:.25s}nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{background:linear-gradient(135deg,#0d1736,#2a3f87);color:#f1cf86}
+.bt{border:1px solid var(--ln);background:var(--cd);color:var(--ink);font:inherit;font-size:13px;padding:7px 15px;border-radius:99px;cursor:pointer;transition:.2s}.bt:active{transform:scale(.96)}.bt.pr{background:linear-gradient(135deg,#0d1736,#2a3f87);color:#f1cf86;border-color:transparent;box-shadow:0 8px 18px -10px #0d1736}
+.cr{background:var(--cd);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--ln);border-radius:22px;padding:14px 16px;margin:12px 0;box-shadow:var(--sh)}
+.cr>b:first-child{font-size:15.5px}.mu{color:var(--mu);font-size:12.5px}
+.row{display:flex;gap:8px;align-items:center;margin:8px 0;padding:8px 10px;background:var(--cd);border:1px solid var(--ln);border-left:5px solid var(--k,var(--x));border-radius:8px 16px 16px 8px;box-shadow:0 10px 24px -20px #0d1736;transition:.25s}
+.row.dn{opacity:.5}.row input[type=text]{flex:1;min-width:0;border:0;background:transparent;color:inherit;font:inherit;font-size:14px;outline:0}.row input[type=number]{width:54px;border:1px solid var(--ln);border-radius:10px;background:var(--so);color:inherit;padding:4px;font:inherit;text-align:center}
+.ck{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--ln);background:none;color:#fff;cursor:pointer;transition:.25s}.dn .ck{background:linear-gradient(135deg,#18a56b,#4cd08f);border-color:transparent}
+.ib{border:0;background:none;color:var(--mu);cursor:pointer;font-size:15px}
+select,input.i,textarea{border:1px solid var(--ln);background:var(--so);color:inherit;border-radius:12px;padding:8px 10px;font:inherit;font-size:14px;outline:0}textarea{width:100%;height:90px}input.i{min-width:0}.g{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pb{height:8px;background:var(--ln);border-radius:9px;overflow:hidden;margin:8px 0}.pb i{display:block;height:100%;background:linear-gradient(90deg,#b07d1f,#f1cf86);border-radius:9px;transition:.6s}
+.q{border-top:1px solid var(--ln);padding:12px 0}.q p{font-weight:600}.o{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:14px;border:1px solid var(--ln);background:var(--so);color:inherit;font:inherit;cursor:pointer;transition:.2s}
+.o.s{border-color:var(--go);box-shadow:0 0 0 2px #e6bb6244}.o.ok{background:#18a56b30;border-color:var(--b)}.o.no{background:#d6342c30;border-color:#d6342c}
+.ex{font-size:13px;background:var(--so);padding:8px 12px;border-radius:12px;margin-top:4px;border-left:3px solid var(--go)}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.st div{background:var(--so);border-radius:16px;padding:10px 2px;text-align:center;font-size:11px;color:var(--mu)}.st b{display:block;font-size:21px;color:var(--go)}
+a.l{display:block;padding:10px 0;border-bottom:1px solid var(--ln);color:var(--ink);text-decoration:none}svg text{fill:var(--mu);font-size:10px}
+.ft{font-size:34px;font-weight:700;letter-spacing:.04em;text-align:center;color:var(--go);font-variant-numeric:tabular-nums}
+</style></head><body>
+<div class="hero"><div class="w"><div class="hg"><div><small>ADMISSION COMMAND CENTER</small><h1>পড়ো · মক দাও<br>অগ্রগতি দেখো</h1><div class="cd"><div><b id="c1"></b>জবি ১ জানু</div><div><b id="c2"></b>কৃষি ২ জানু</div><div><b id="c3"></b>জাবি ১০ জানু~</div></div></div><div class="ring"><svg viewBox="0 0 80 80" width="86" height="86"><circle class="rb" cx="40" cy="40" r="34"/><circle id="rg" cx="40" cy="40" r="34"/></svg><b id="rp">০%</b></div></div><div class="sk" id="sk"></div></div></div>
+<nav id="nv"></nav><main class="w" id="app"></main>
+<script>
+const $=s=>document.querySelector(s),BN='০১২৩৪৫৬৭৮৯',bn=n=>String(n).replace(/\d/g,d=>BN[d]),r=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const SB={p:['পদার্থ','--p'],m:['গণিত','--m'],c:['রসায়ন','--c'],b:['জীব','--b'],e:['ইংরেজি/ক্লাস','--e'],x:['অন্যান্য','--x']};
+const DEF=`ভৌতজগৎ ও পরিমাপ;ভেক্টর|ল্যাবরেটরির নিরাপদ ব্যবহার;গুণগত রসায়ন (১)|ম্যাট্রিক্স ও নির্ণায়ক|কোষ ও এর গঠন;কোষ বিভাজন
+গতিবিদ্যা|গুণগত রসায়ন (২)|ভেক্টর (গণিত)|কোষ রসায়ন
+নিউটনিয়ান বলবিদ্যা|পর্যায়বৃত্ত ধর্ম ও বন্ধন (১)|সরলরেখা|অণুজীব;শৈবাল ও ছত্রাক
+কাজ শক্তি ও ক্ষমতা;মহাকর্ষ ও অভিকর্ষ|পর্যায়বৃত্ত ধর্ম ও বন্ধন (২)|বৃত্ত|ব্রায়োফাইটা ও টেরিডোফাইটা;নগ্নবীজী ও আবৃতবীজী
+পদার্থের গাঠনিক ধর্ম;পর্যাবৃত্ত গতি|রাসায়নিক পরিবর্তন|বিন্যাস ও সমাবেশ|টিস্যু ও টিস্যুতন্ত্র
+তরঙ্গ;আদর্শ গ্যাস|কর্মমুখী রসায়ন|ত্রিকোণমিতিক অনুপাত;সংযুক্ত কোণ|উদ্ভিদ শারীরতত্ত্ব
+তাপগতিবিদ্যা|পরিবেশ রসায়ন|ফাংশন ও লেখচিত্র|উদ্ভিদ প্রজনন;জীবপ্রযুক্তি
+স্থির তড়িৎ|জৈব রসায়ন (১)|অন্তরীকরণ|জীবের পরিবেশ;প্রাণীর শ্রেণিবিন্যাস
+চল তড়িৎ|জৈব রসায়ন (২)|যোগজীকরণ|প্রাণীর পরিচিতি;পরিপাক ও শোষণ
+চৌম্বক ক্রিয়া|জৈব রসায়ন (৩)|বাস্তব সংখ্যা;যোগাশ্রয়ী প্রোগ্রাম|রক্ত ও সঞ্চালন;শ্বসন
+তড়িৎচুম্বকীয় আবেশ;জ্যামিতিক আলোকবিজ্ঞান|পরিমাণগত রসায়ন|জটিল সংখ্যা;বহুপদী ও সমীকরণ|রেচন;চলন ও অচলন
+ভৌত আলোকবিজ্ঞান;আধুনিক পদার্থবিজ্ঞান;পরমাণুর মডেল|তড়িৎ রসায়ন|দ্বিপদী বিস্তৃতি;কনিক|সমন্বয় ও নিয়ন্ত্রণ
+সেমিকন্ডাক্টর;জ্যোতির্বিজ্ঞান|অর্থনৈতিক রসায়ন|বিপরীত ত্রিকোণমিতি|মানব জীবনের ধারাবাহিকতা;প্রতিরক্ষা
+পদার্থ ১ম পত্র ঝালাই|রসায়ন ১ম পত্র ঝালাই|স্থিতিবিদ্যা;সমতলে বস্তুকণার গতি|জিনতত্ত্ব ও বিবর্তন;প্রাণীর আচরণ
+পদার্থ ২য় পত্র ঝালাই|রসায়ন ২য় পত্র ঝালাই|গণিত সূত্র ও সম্ভাবনা|জীব ডায়াগ্রাম ঝালাই`.split('\n').map(l=>l.split('|'));
+const MIN=[120,120,120,120],K0=new Date(2026,11,13),fmt=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+let S={};try{S=JSON.parse(localStorage.getItem('adm2')||'{}')}catch(e){}S.sc=S.sc||{};S.h=S.h||[];S.bk=S.bk||[];S.nb=S.nb||[];S.fm=S.fm||{};
+const sv=()=>{S.ts=Date.now();try{localStorage.setItem('adm2',JSON.stringify(S))}catch(e){}push()};
+function defDay(d){const i=Math.round((d-K0)/864e5),t=[];let id=0;const T=(s,x,m,ch)=>t.push({s,t:x,m,d:0,ch:ch||''});
+if(i>=0&&i<15){['p','c','m','b'].forEach((s,j)=>{const v=DEF[i][[0,1,2,3][j]];T(s,v.replace(/;/g,' · '),120,v)});T('x','টাইমড MCQ ও ভুলের খাতা',90);T('e','ইংরেজি ও রিভিশন',45)}
+else if(i>=15&&i<19)T('x','পূর্ণ মক ('+(i==18?'হালকা দিন':'কৃষি/জবি প্যাটার্ন')+') ও ভুলের খাতা',180),T('x','দুর্বল অধ্যায় ঝালাই',240);
+else if(i==19)T('x','জগন্নাথ পরীক্ষা ১০–১১টা (মোট ৭২)',60);else if(i==20)T('x','কৃষি গুচ্ছ পরীক্ষা ১১–১২টা',60);
+else if(i>=21)T('x','জাবি মক (৫৫ মিনিট) ও ভুলের খাতা',120),T('x','ICT ও দুর্বল অধ্যায়',180);
+return t}
+const day=d=>S.sc[fmt(d)]||(S.sc[fmt(d)]=defDay(d));
+let V='t',cur=new Date();cur.setHours(0,0,0,0);if(cur<K0)cur=new Date(K0);
+const nv=[['t','<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>আজ</span>'],['m','<svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg><span>মক</span>'],['a','<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>অ্যানালিটিক্স</span>'],['r','<svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6zM19 12l2 1-2 3-2-1M5 12l-2-1 2-3 2 1M12 3v2M12 19v2"/></svg><span>সেটিংস</span>']];
+function cd(id,y,m,d){const n=new Date();n.setHours(0,0,0,0);$(id).textContent=bn(Math.max(0,Math.round((new Date(y,m,d)-n)/864e5)))}
+cd('#c1',2027,0,1);cd('#c2',2027,0,2);cd('#c3',2027,0,10);
+function R(){$('#nv').innerHTML=nv.map(x=>`<button class="${V==x[0]?'on':''}" data-v="${x[0]}">${x[1]}</button>`).join('');({t:rT,m:rM,a:rA,r:rR,f:rF})[V]()}
+function rT(){const L=day(cur),tot=L.reduce((a,x)=>a+ +x.m,0),dn=L.filter(x=>x.d).reduce((a,x)=>a+ +x.m,0);
+const dl=cur.toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long'});
+$('#app').innerHTML=`<div class="cr"><div class="g" style="justify-content:space-between"><button class="bt" data-d="-1">←</button><b>${dl}</b><button class="bt" data-d="1">→</button></div>
+<div class="pb"><i style="width:${tot?dn/tot*100:0}%"></i></div><div class="mu">শেষ ${bn((dn/60).toFixed(1))} ঘণ্টা / পরিকল্পিত ${bn((tot/60).toFixed(1))} ঘণ্টা · সময় ও লেখা সরাসরি এডিট করা যায়</div></div>`+
+L.map((x,i)=>`<div class="row ${x.d?'dn':''}" style="--k:var(${SB[x.s][1]})"><button class="ck" data-k="${i}">✓</button><input type="text" value="${x.t.replace(/"/g,'&quot;')}" data-e="${i}"><input type="number" value="${x.m}" data-n="${i}" min="0">${x.ch||/^[pmcb]$/.test(x.s)?`<button class="ib" data-t="${i}" title="মক">📝</button>`:''}<button class="ib" data-x="${i}">✕</button></div>`).join('')+
+`<div class="cr"><b>নতুন কাজ যোগ (যেমন IELTS ক্লাস)</b><div class="g" style="margin-top:6px"><select id="ns">${Object.keys(SB).map(k=>`<option value="${k}">${SB[k][0]}</option>`).join('')}</select><input class="i" id="nt" placeholder="কাজের নাম" style="flex:1"><input class="i" id="nm" type="number" value="60" style="width:70px"><button class="bt pr" data-add="1">যোগ</button></div><div style="margin-top:8px"><button class="bt" data-rs="1">এই দিনের রুটিন রিসেট</button></div></div>`}
+// generators
+const sp=n=>String(n).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]),pw=n=>n==1?'':sp(n),f2=x=>+x.toFixed(2);
+function N(q,a,e,u=''){const k=Math.max(1,Math.round(Math.abs(a)*.2)),s=[...new Set([a,f2(a+k),f2(a-k||a+2*k),f2(a*2)])];while(s.length<4)s.push(f2(a+k*(s.length+1)));const o=sh(s).map(x=>x+u);return{q,o,a:o.indexOf(a+u),e}}
+function Tx(q,a,ds,e){const o=sh([a,...ds]);return{q,o,a:o.indexOf(a),e}}
+const GN={p:[
+[/গতি|ভেক্টর|পরিমাপ|পদার্থ/,()=>{const u=r(0,10),a=r(2,9),t=r(2,8);return N(`u=${u} m/s, a=${a} m/s², t=${t} s হলে শেষ বেগ v কত?`,u+a*t,`v = u + at = ${u}+${a}×${t} = ${u+a*t}`,' m/s')}],
+[/নিউটন|বল|গতি|পদার্থ/,()=>{const m=r(2,20),a=r(2,9);return N(`${m} kg ভরের বস্তুতে ${a} m/s² ত্বরণ সৃষ্টি করতে বল কত লাগবে?`,m*a,`F = ma = ${m}×${a} = ${m*a}`,' N')}],
+[/কাজ|শক্তি|পদার্থ/,()=>{const m=2*r(1,10),v=r(2,10);return N(`${m} kg ভরের বস্তু ${v} m/s বেগে চললে গতিশক্তি কত?`,m*v*v/2,`KE = ½mv² = ½×${m}×${v}² = ${m*v*v/2}`,' J')}],
+[/চল তড়িৎ|তড়িৎ|পদার্থ/,()=>{const R=r(2,10),I=r(1,6);return N(`${R*I} V বিভব পার্থক্যে ${R} Ω রোধের মধ্য দিয়ে প্রবাহ কত?`,I,`I = V/R = ${R*I}/${R} = ${I}`,' A')}],
+[/তরঙ্গ|পর্যাবৃত্ত|পদার্থ/,()=>{const f=r(2,10)*10,l=r(1,5);return N(`কম্পাঙ্ক ${f} Hz ও তরঙ্গদৈর্ঘ্য ${l} m হলে তরঙ্গবেগ কত?`,f*l,`v = fλ = ${f}×${l} = ${f*l}`,' m/s')}]],
+c:[[/পরিমাণগত|রসায়ন/,()=>{const E=[['NaOH',40],['H₂SO₄',98],['NaCl',58.5],['CaCO₃',100],['HCl',36.5]][r(0,4)],n=r(2,5);return N(`${f2(E[1]*n)} g ${E[0]} এর মোল সংখ্যা কত? (মোলার ভর ${E[1]})`,n,`n = ভর ÷ মোলার ভর = ${f2(E[1]*n)}/${E[1]} = ${n}`,' mol')}],
+[/পরিমাণগত|পরিবেশ|রসায়ন/,()=>{const n=r(1,6);return N(`[H⁺] = 10⁻${bn(n)} M দ্রবণের pH কত?`,n,`pH = −log[H⁺] = ${n}`)}],
+[/পরিমাণগত|রসায়ন/,()=>{const m=r(1,4),v=r(1,5);return N(`${m*v} mol দ্রব ${v} L দ্রবণে থাকলে molarity কত?`,m,`M = mol/L = ${m*v}/${v} = ${m}`,' M')}]],
+m:[[/অন্তরীকরণ|গণিত/,()=>{const a=r(2,7),n=r(2,6),o=(x,y)=>`${x}x${pw(y)}`;return Tx(`d/dx (${a}x${pw(n)}) = ?`,o(a*n,n-1),[o(a,n-1),o(a*n,n),o(a*(n-1),n-1)],`d/dx(axⁿ) = anxⁿ⁻¹ = ${o(a*n,n-1)}`)}],
+[/যোগজীকরণ|গণিত/,()=>{const n=r(1,4),k=r(1,5),a=k*(n+1),o=(x,y)=>`${x==1?'':x}x${pw(y)}+C`;return Tx(`∫ ${a}x${pw(n)} dx = ?`,o(k,n+1),[o(a,n+1),o(k+1,n+1),o(k,n)],`∫axⁿdx = a·xⁿ⁺¹/(n+1) = ${o(k,n+1)}`)}],
+[/বিন্যাস|সমাবেশ|গণিত/,()=>{const n=r(5,9),k=r(2,3),P=(n,k)=>k?n*P(n-1,k-1):1,f=x=>x?x*f(x-1):1,c=P(n,k)/f(k);return N(`ⁿCᵣ এ n=${n}, r=${k} হলে মান কত?`,c,`C = n!/(r!(n−r)!) = ${P(n,k)}/${f(k)} = ${c}`)}],
+[/ম্যাট্রিক্স|গণিত/,()=>{const[a,b,c,d]=[r(1,9),r(1,9),r(1,9),r(1,9)];return N(`|${a} ${b}; ${c} ${d}| নির্ণায়কের মান কত?`,a*d-b*c,`ad−bc = ${a*d}−${b*c} = ${a*d-b*c}`)}],
+[/জটিল|গণিত/,()=>{const[a,b]=[[3,4],[6,8],[5,12],[8,15]][r(0,3)];return N(`|${a}+${b}i| = ?`,Math.hypot(a,b),`√(${a}²+${b}²) = ${Math.hypot(a,b)}`)}],
+[/বহুপদী|সমীকরণ|গণিত/,()=>{const a=r(1,3),s=r(2,9);return N(`${a}x² − ${a*s}x + ${a*r(1,6)} = 0 এর মূলদ্বয়ের সমষ্টি কত?`,s,`সমষ্টি = −b/a = ${a*s}/${a} = ${s}`)}]],b:[]};
+const BK=[
+{s:'b',ch:'কোষ',q:'কোষের শক্তিঘর কোনটি?',o:['মাইটোকন্ড্রিয়া','রাইবোসোম','গলজি বডি','লাইসোসোম'],a:0,e:'মাইটোকন্ড্রিয়ায় ATP তৈরি হয়, তাই এটি শক্তিঘর।'},
+{s:'b',ch:'কোষ বিভাজন',q:'মিয়োসিসে ক্রসিং ওভার ঘটে কোন দশায়?',o:['প্রোফেজ-১','মেটাফেজ-১','অ্যানাফেজ-১','টেলোফেজ-২'],a:0,e:'প্রোফেজ-১ এর প্যাকিটিন দশায় ক্রসিং ওভার হয়।'},
+{s:'b',ch:'কোষ রসায়ন',q:'প্রোটিনের একক কোনটি?',o:['অ্যামিনো এসিড','গ্লুকোজ','ফ্যাটি এসিড','নিউক্লিওটাইড'],a:0,e:'অ্যামিনো এসিড পেপটাইড বন্ধনে যুক্ত হয়ে প্রোটিন গঠন করে।'},
+{s:'b',ch:'উদ্ভিদ শারীরতত্ত্ব',q:'সালোকসংশ্লেষণের আলোক নিরপেক্ষ বিক্রিয়া কোথায় ঘটে?',o:['স্ট্রোমা','গ্রানা','নিউক্লিয়াস','সাইটোপ্লাজম'],a:0,e:'ক্যালভিন চক্র ক্লোরোপ্লাস্টের স্ট্রোমায় ঘটে।'},
+{s:'b',ch:'রক্ত ও সঞ্চালন',q:'রক্তের কোন কণিকা জমাট বাঁধতে সাহায্য করে?',o:['অণুচক্রিকা','লোহিত কণিকা','শ্বেত কণিকা','প্লাজমা'],a:0,e:'অণুচক্রিকা (প্লাটিলেট) রক্ত জমাট বাঁধার প্রক্রিয়া শুরু করে।'},
+{s:'b',ch:'জিনতত্ত্ব',q:'মেন্ডেলের দ্বিসংকর ক্রসে F₂ এর ফিনোটাইপ অনুপাত?',o:['৯:৩:৩:১','৩:১','১:২:১','১:১'],a:0,e:'দ্বিসংকর ক্রসে ৯:৩:৩:১।'},
+{s:'c',ch:'জৈব রসায়ন',q:'অ্যালকিনের সাধারণ সংকেত কোনটি?',o:['CₙH₂ₙ','CₙH₂ₙ₊₂','CₙH₂ₙ₋₂','CₙHₙ'],a:0,e:'একটি দ্বিবন্ধন থাকায় CₙH₂ₙ।'},
+{s:'c',ch:'পর্যায়বৃত্ত ধর্ম',q:'পর্যায় সারণির একই পর্যায়ে বাঁদিক থেকে ডানে পারমাণবিক ব্যাসার্ধ?',o:['কমে','বাড়ে','অপরিবর্তিত','প্রথমে বাড়ে পরে কমে'],a:0,e:'কার্যকর নিউক্লিয়ার আকর্ষণ বাড়ায় ব্যাসার্ধ কমে।'},
+{s:'c',ch:'গুণগত রসায়ন',q:'Na এর শিখা পরীক্ষায় বর্ণ কী?',o:['হলুদ','লাল','সবুজ','বেগুনি'],a:0,e:'সোডিয়ামের শিখা উজ্জ্বল হলুদ।'},
+{s:'c',ch:'তড়িৎ রসায়ন',q:'তড়িৎ বিশ্লেষ্য কোষে অ্যানোডে কী ঘটে?',o:['জারণ','বিজারণ','প্রশমন','কিছুই না'],a:0,e:'অ্যানোডে জারণ, ক্যাথোডে বিজারণ।'},
+{s:'p',ch:'তরঙ্গ',q:'শব্দ তরঙ্গ কী ধরনের তরঙ্গ?',o:['অনুদৈর্ঘ্য','অনুপ্রস্থ','তড়িৎচৌম্বক','স্থির'],a:0,e:'বায়ুতে শব্দ সংকোচন-প্রসারণে অনুদৈর্ঘ্য তরঙ্গ।'},
+{s:'p',ch:'আধুনিক পদার্থবিজ্ঞান',q:'আলোক তড়িৎ ক্রিয়া কে ব্যাখ্যা করেন?',o:['আইনস্টাইন','নিউটন','বোর','ম্যাক্সওয়েল'],a:0,e:'আইনস্টাইন ফোটন তত্ত্বে ব্যাখ্যা দেন।'}];
+let T=null;const NB={p:'পদার্থ',c:'রসায়ন',m:'গণিত',b:'জীব'};
+function mk(s,kw,n){const g=GN[s].filter(x=>x[0].test(kw)),pool=g.length?g:GN[s],bk=BK.concat(S.bk).filter(q=>q.s==s&&(!kw||new RegExp(kw.split(/[;·,]/)[0].trim().slice(0,5)).test(q.ch+q.q)||!g.length)),L=[],sn=new Set();
+for(let i=0;i<n*8&&L.length<n;i++){let q;if(bk.length&&(!pool.length||Math.random()<.4))q={...sh(bk)[0]};else if(pool.length)q=sh(pool)[0][1]();else break;if(!sn.has(q.q)){sn.add(q.q);q.s=s;q.ch=q.ch||kw.split(/[;·]/)[0].trim()||NB[s];L.push(q)}}return L}
+function rM(){if(T&&T.l){return rTest()}
+$('#app').innerHTML=`<div class="cr"><b>মক টেস্ট সেটআপ</b><div class="mu">গণিত, পদার্থ ও রসায়নে প্রতিবার নতুন সংখ্যার প্রশ্ন তৈরি হয়। জীবে ব্যাংক ও আপনার ইমপোর্ট করা প্রশ্ন (রিসোর্স ট্যাব)।</div>
+<div class="g" style="margin-top:8px"><select id="ts">${Object.keys(NB).map(k=>`<option value="${k}" ${T&&T.s==k?'selected':''}>${NB[k]}</option>`).join('')}</select><input class="i" id="tk" placeholder="অধ্যায়/টপিক" value="${T?T.k:''}" style="flex:1"></div>
+<div class="g" style="margin-top:8px"><select id="tn"><option>5</option><option selected>10</option><option>20</option></select> টি প্রশ্ন · ভুলে কাটা <select id="tg"><option>0</option><option>0.2</option><option selected>0.25</option></select><button class="bt pr" data-go="1">শুরু</button></div></div>`}
+function rTest(){const t=T,el=Math.round((Date.now()-t.t0)/1000);
+$('#app').innerHTML=`<div class="cr"><div class="g" style="justify-content:space-between"><b>${NB[t.s]} · ${t.k||'মিক্স'}</b><span class="mu">${t.done?'শেষ':''}</span></div>`+t.l.map((q,i)=>`<div class="q"><p>${bn(i+1)}. ${q.q}</p>${q.o.map((o,j)=>`<button class="o ${t.done?(j==q.a?'ok':t.a[i]==j?'no':''):t.a[i]==j?'s':''}" data-q="${i}" data-o="${j}">${o}</button>`).join('')}${t.done?`<div class="ex">${t.a[i]==null?'উত্তর দাওনি। ':''}সঠিক: ${q.o[q.a]}<br>${q.e}</div>`:''}</div>`).join('')+
+(t.done?`<div class="cr"><b>স্কোর ${bn(t.sc)} / ${bn(t.l.length)}</b> · সঠিক ${bn(t.c)} · ভুল ${bn(t.w)}</div><div class="g"><button class="bt pr" data-go="2">নতুন প্রশ্নে আবার</button><button class="bt" data-go="3">সেটআপে ফিরি</button></div>`:`<button class="bt pr" data-go="4" style="margin-top:8px">জমা দাও</button>`)+`</div>`}
+function fin(){const t=T,ng=+t.ng;t.c=t.l.filter((q,i)=>t.a[i]==q.a).length;t.w=t.l.filter((q,i)=>t.a[i]!=null&&t.a[i]!=q.a).length;t.sc=f2(t.c-t.w*ng);t.done=1;
+S.h.push({ts:Date.now(),s:t.s,k:t.k||NB[t.s],n:t.l.length,c:t.c,w:t.w,sc:t.sc,wr:t.l.filter((q,i)=>t.a[i]!=null&&t.a[i]!=q.a).map(q=>q.ch)});sv()}
+function bars(D,h=110){const mx=Math.max(1,...D.map(d=>d.v)),w=100/D.length;return `<svg viewBox="0 0 300 ${h+30}" width="100%">`+D.map((d,i)=>{const bh=d.v/mx*h,x=i*300/D.length+8;return `<rect x="${x}" y="${h-bh+4}" width="${300/D.length-16}" height="${bh}" rx="5" fill="${d.c||'#b8892b'}"/><text x="${x+(300/D.length-16)/2}" y="${h-bh}" text-anchor="middle">${d.t}</text><text x="${x+(300/D.length-16)/2}" y="${h+20}" text-anchor="middle">${d.l}</text>`}).join('')+'</svg>'}
+function line(P){if(P.length<2)return '<div class="mu">কমপক্ষে ২টি টেস্ট দিলে গ্রাফ আসবে</div>';const pts=P.map((v,i)=>`${10+i*280/(P.length-1)},${110-Math.max(0,Math.min(100,v))}`).join(' ');return `<svg viewBox="0 0 300 130" width="100%"><polyline fill="none" stroke="#b8892b" stroke-width="2.5" points="${pts}"/>${P.map((v,i)=>`<circle cx="${10+i*280/(P.length-1)}" cy="${110-Math.max(0,Math.min(100,v))}" r="3.5" fill="#b8892b"/>`).join('')}<text x="2" y="125">০%–১০০%</text></svg>`}
+function rA(){const H=S.h,tn=H.reduce((a,x)=>a+x.n,0),tc=H.reduce((a,x)=>a+x.c,0),tw=H.reduce((a,x)=>a+x.w,0);let dm=0;Object.values(S.sc).forEach(L=>L.forEach(x=>{if(x.d)dm+=+x.m}));
+const sb=Object.keys(NB).map(k=>{const h=H.filter(x=>x.s==k),n=h.reduce((a,x)=>a+x.n,0),c=h.reduce((a,x)=>a+x.c,0);return{l:NB[k],v:n?Math.round(c/n*100):0,t:n?bn(Math.round(c/n*100))+'%':'–',c:getComputedStyle(document.body).getPropertyValue(SB[k][1]).trim()||'#b8892b'}});
+const wk=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const L=S.sc[fmt(d)]||[];wk.push({l:bn(d.getDate()),v:Math.round(L.filter(x=>x.d).reduce((a,x)=>a+ +x.m,0)/6)/10,t:''})}wk.forEach(x=>x.t=x.v?bn(x.v):'');
+const wm={};H.forEach(x=>x.wr.forEach(c=>wm[c]=(wm[c]||0)+1));const wl=Object.entries(wm).sort((a,b)=>b[1]-a[1]).slice(0,6);
+$('#app').innerHTML=`<div class="cr st"><div><b>${bn(H.length)}</b>টেস্ট</div><div><b>${tn?bn(Math.round(tc/tn*100)):'–'}%</b>সঠিক</div><div><b>${bn(tw)}</b>মোট ভুল</div><div><b>${bn((dm/60).toFixed(0))}</b>পড়ার ঘণ্টা</div></div>
+<div class="cr"><b>বিষয়ভিত্তিক সঠিকের হার</b>${bars(sb)}</div><div class="cr"><b>স্কোরের ধারা (শেষ ১৫ টেস্ট, %)</b>${line(H.slice(-15).map(x=>x.sc/x.n*100))}</div>
+<div class="cr"><b>গত ৭ দিনে পড়ার ঘণ্টা</b>${bars(wk)}</div><div class="cr"><b>সবচেয়ে বেশি ভুল হওয়া টপিক</b>${wl.length?wl.map(x=>`<div class="g" style="justify-content:space-between"><span>${x[0]}</span><b>${bn(x[1])} ভুল</b></div>`).join(''):'<div class="mu">টেস্ট দিলে এখানে দেখাবে</div>'}</div>`}
+const PR='আমাকে [বিষয়] এর [অধ্যায়] থেকে ২০টি ভর্তি পরীক্ষার মানের MCQ দাও। শুধু JSON array দাও, অন্য কিছু নয়: [{"s":"p/m/c/b","ch":"অধ্যায়","q":"প্রশ্ন","o":["ক","খ","গ","ঘ"],"a":0,"e":"ব্যাখ্যা"}]  (a = সঠিক অপশনের ইনডেক্স ০–৩)';
+function rR(){const cl=CL.u&&CL.c;$('#app').innerHTML=`<div class="cr"><b>☁️ ক্লাউড ডাটাবেজ (Firebase)</b><div class="mu">${cl?'সিঙ্ক চালু। সব ডিভাইসে একই ডাটা পাবে।':'GitHub শুধু ফাইল রাখে, তোমার ডাটা রাখতে পারে না। ডাটা সব ডিভাইসে রাখতে নিচে Firebase Realtime Database-এর লিংক ও একটি গোপন কোড দাও।'}</div><div class="g" style="margin:8px 0"><input class="i" id="cu" placeholder="https://xxxx-default-rtdb.firebaseio.com" value="${CL.u||''}" style="flex:1 1 100%"><input class="i" id="cc" placeholder="গোপন সিঙ্ক কোড (লম্বা ও এলোমেলো)" value="${CL.c||''}" style="flex:1"><button class="bt pr" data-cs="1">সেভ ও সিঙ্ক</button></div><div class="mu" id="cst"></div></div><div class="cr"><b>প্রশ্নব্যাংক ও রিসোর্স</b><a class="l" target="_blank" href="https://chorcha.net">চর্চা (ভর্তি প্রশ্নব্যাংক) ↗</a><a class="l" target="_blank" href="https://sattacademy.com">Satt Academy ↗</a><a class="l" target="_blank" href="https://10minuteschool.com">10 Minute School ↗</a><a class="l" target="_blank" href="https://admission.juniv.edu">জাবি ভর্তি ওয়েবসাইট ↗</a></div>
+<div class="cr"><b>নিজের প্রশ্ন ইমপোর্ট (JSON)</b><div class="mu">Claude/ChatGPT কে নিচের প্রম্পট দিয়ে প্রশ্ন বানিয়ে পেস্ট করো। বর্তমানে ${bn(S.bk.length)}টি প্রশ্ন সংরক্ষিত।</div><div class="g" style="margin:6px 0"><button class="bt" data-cp="1">প্রম্পট কপি</button></div><textarea id="ib" placeholder='[{"s":"b","ch":"...","q":"...","o":["","","",""],"a":0,"e":"..."}]'></textarea><div class="g" style="margin-top:6px"><button class="bt pr" data-im="1">ইমপোর্ট</button><button class="bt" data-cl="1">ব্যাংক খালি করো</button></div></div>
+<div class="cr"><b>ব্যাকআপ</b><div class="mu">ডাটা এই ব্রাউজারেই থাকে। ফোন বদলালে ব্যাকআপ নাও।</div><div class="g" style="margin-top:6px"><button class="bt" data-bk="1">ব্যাকআপ কপি</button><button class="bt" data-rs2="1">ব্যাকআপ রিস্টোর (উপরের বক্সে পেস্ট করে)</button></div></div>`}
+document.addEventListener('click',e=>{const g=s=>e.target.closest(s),x=g('[data-v]');
+if(x){V=x.dataset.v;R();return}
+if(x=g('[data-d]')){cur.setDate(cur.getDate()+ +x.dataset.d);rT();return}
+if(x=g('[data-k]')){const t=day(cur)[x.dataset.k];t.d=t.d?0:1;sv();rT();return}
+if(x=g('[data-x]')){day(cur).splice(x.dataset.x,1);sv();rT();return}
+if(x=g('[data-t]')){const t=day(cur)[x.dataset.t];T={s:/^[pmcb]$/.test(t.s)?t.s:'p',k:t.ch||t.t,n:10,ng:.25};T.l=mk(T.s,T.k,10);T.a=[];T.t0=Date.now();V='m';R();return}
+if(x=g('[data-add]')){const t=$('#nt').value.trim();if(!t)return;day(cur).push({s:$('#ns').value,t,m:+$('#nm').value||0,d:0,ch:''});sv();rT();return}
+if(x=g('[data-rs]')){delete S.sc[fmt(cur)];sv();rT();return}
+if(x=g('[data-q]')){if(T.done)return;T.a[x.dataset.q]=+x.dataset.o;rTest();return}
+if(x=g('[data-go]')){const k=x.dataset.go;if(k==1||k==2){const s=k==1?$('#ts').value:T.s,kw=k==1?$('#tk').value.trim():T.k,n=k==1?+$('#tn').value:T.l.length,ng=k==1?+$('#tg').value:T.ng;T={s,k:kw,ng,l:mk(s,kw,n),a:[],t0:Date.now()};if(!T.l.length){T=null;alert('এই বিষয়ে প্রশ্ন তৈরি হয়নি। রিসোর্স ট্যাব থেকে প্রশ্ন ইমপোর্ট করো।');return}rTest()}
+else if(k==3){T=null;rM()}else{fin();rTest()}return}
+if(x=g('[data-cp]')){navigator.clipboard.writeText(PR).then(()=>alert('কপি হয়েছে'));return}
+if(x=g('[data-im]')){try{const a=JSON.parse($('#ib').value);if(!Array.isArray(a))throw 0;S.bk.push(...a.filter(q=>q.q&&q.o&&q.o.length>1&&q.a!=null));sv();rR()}catch(er){alert('JSON ঠিক নেই')}return}
+if(x=g('[data-cl]')){S.bk=[];sv();rR();return}
+if(x=g('[data-bk]')){navigator.clipboard.writeText(JSON.stringify(S)).then(()=>alert('ব্যাকআপ কপি হয়েছে'));return}
+if(x=g('[data-rs2]')){try{S=JSON.parse($('#ib').value);sv();R()}catch(er){alert('ব্যাকআপ JSON ঠিক নেই')}}});
+document.addEventListener('change',e=>{const i=e.target.dataset;if(i.e!=null){day(cur)[i.e].t=e.target.value;sv()}if(i.n!=null){day(cur)[i.n].m=+e.target.value||0;sv();rT()}});
+
+let CL={};try{CL=JSON.parse(localStorage.getItem('adm2cl')||'{}')}catch(e){}
+const cu=()=>CL.u&&CL.c?CL.u.replace(/\/$/,'')+'/adm/'+encodeURIComponent(CL.c)+'.json':'',st=m=>{const e=$('#cst');if(e)e.textContent=m};let pt;
+function push(){if(!cu())return;clearTimeout(pt);pt=setTimeout(()=>fetch(cu(),{method:'PUT',body:JSON.stringify(S)}).then(r=>st(r.ok?'✓ সিঙ্ক হয়েছে':'সিঙ্ক ব্যর্থ: রুলস ঠিক আছে?')).catch(()=>st('সিঙ্ক ব্যর্থ: ইন্টারনেট/লিংক দেখো')),1200)}
+async function pull(){if(!cu())return;try{const d=await(await fetch(cu())).json();if(d&&d.ts>(S.ts||0)){S=d;S.sc=S.sc||{};S.h=S.h||[];S.bk=S.bk||[];S.nb=S.nb||[];S.fm=S.fm||{};try{localStorage.setItem('adm2',JSON.stringify(S))}catch(e){}R();st('✓ ক্লাউড থেকে ডাটা এসেছে')}else{push()}}catch(e){st('সংযোগ হয়নি')}}
+function streak(){let n=0,d=new Date();d.setHours(0,0,0,0);for(let i=0;i<400;i++){const L=S.sc[fmt(d)];if(L&&L.some(x=>x.d))n++;else if(i)break;d.setDate(d.getDate()-1)}return n}
+function hdr(){const L=day(cur),t=L.reduce((a,x)=>a+ +x.m,0),d=L.filter(x=>x.d).reduce((a,x)=>a+ +x.m,0),p=t?d/t:0;$('#rg').style.strokeDashoffset=214*(1-p);$('#rp').textContent=bn(Math.round(p*100))+'%';$('#sk').innerHTML='🔥 ধারাবাহিক <b>'+bn(streak())+' দিন</b> · আজ ফোকাস <b>'+bn(S.fm[fmt(new Date(new Date().setHours(0,0,0,0)))]||0)+' মিনিট</b>'}
+const _R=R;R=function(){_R();hdr()};
+let FT=null;const fcard=()=>`<div class="cr"><b>⏱ ফোকাস টাইমার</b><div class="ft" id="ft">${FT?'':'০০:০০'}</div><div class="g" style="justify-content:center">${FT?'<button class="bt" data-fs="0">থামাও</button>':'<button class="bt pr" data-fs="25">২৫ মিনিট</button><button class="bt pr" data-fs="50">৫০ মিনিট</button><button class="bt" data-fs="90">৯০ মিনিট</button>'}</div></div>`;
+const _rT=rT;rT=function(){_rT();$('#app').insertAdjacentHTML('afterbegin',fcard());hdr()};
+setInterval(()=>{if(!FT)return;const l=Math.max(0,Math.round((FT.e-Date.now())/1000)),e=$('#ft');if(e)e.textContent=bn(String(Math.floor(l/60)).padStart(2,'0')+':'+String(l%60).padStart(2,'0'));if(!l){const k=fmt(new Date(new Date().setHours(0,0,0,0)));S.fm[k]=(S.fm[k]||0)+FT.m;FT=null;sv();try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}alert('সেশন শেষ! ছোট বিরতি নাও।');R()}},1000);
+const _rM=rM;rM=function(){_rM();if(!(T&&T.l))$('#app').insertAdjacentHTML('beforeend',`<div class="cr"><b>📒 ভুলের খাতা</b><div class="mu">${bn(S.nb.length)}টি ভুল প্রশ্ন জমা আছে। ঠিক উত্তর দিলে খাতা থেকে সরে যাবে।</div><button class="bt pr" data-nbt="1" style="margin-top:8px">ভুলের খাতা থেকে টেস্ট</button></div>`)};
+const _fin=fin;fin=function(){_fin();T.l.forEach((q,i)=>{const z=S.nb.findIndex(x=>x.q==q.q);if(T.a[i]!=null&&T.a[i]!=q.a){if(z<0)S.nb.push(q)}else if(T.nbm&&T.a[i]==q.a&&z>=0)S.nb.splice(z,1)});S.nb=S.nb.slice(-150);if(T.nbm)S.h.pop();sv()};
+const _rA=rA;rA=function(){_rA();const w=[];for(let i=6;i>=0;i--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);const v=S.fm[fmt(d)]||0;w.push({l:bn(d.getDate()),v,t:v?bn(v):''})}$('#app').insertAdjacentHTML('beforeend',`<div class="cr"><b>ফোকাস টাইমারে গত ৭ দিন (মিনিট)</b>${bars(w)}</div>`)};
+document.addEventListener('click',e=>{const g=s=>e.target.closest(s);let x;
+if(x=g('[data-cs]')){CL={u:$('#cu').value.trim(),c:$('#cc').value.trim()};try{localStorage.setItem('adm2cl',JSON.stringify(CL))}catch(er){}st('সংযোগ হচ্ছে...');pull()}
+if(x=g('[data-fs]')){const m=+x.dataset.fs;FT=m?{m,e:Date.now()+m*6e4}:null;rT()}
+if(x=g('[data-nbt]')){if(!S.nb.length){alert('ভুলের খাতা এখনো খালি');return}T={s:'p',k:'ভুলের খাতা',ng:.25,l:sh(S.nb).slice(0,15).map(q=>({...q})),a:[],t0:Date.now(),nbm:1};rTest()}});
+pull();
+
+/* ===== v3 ===== */
+document.head.insertAdjacentHTML('beforeend','<style>:root[data-th=light]{--bg:#f3eee4;--cd:#ffffffd9;--ink:#12203f;--mu:#6c7186;--ln:#e7dfcd;--so:#f1ead9;color-scheme:light}:root[data-th=dark]{--bg:#070d1f;--cd:#111b3acc;--ink:#eef1fa;--mu:#98a2c0;--ln:#1f2d57;--so:#16224a;color-scheme:dark}:root[data-ac=blue]{--go:#4f8cff}:root[data-ac=green]{--go:#1fb37a}:root[data-ac=rose]{--go:#e0457b}:root[data-ac=violet]{--go:#9a6cff}#rg{stroke:var(--go)!important}.pb i{background:var(--go)!important}.cd b{color:var(--go)!important}.bub{width:40px;height:40px;border-radius:50%;border:2px solid var(--ln);background:var(--so);color:inherit;font:inherit;cursor:pointer}.bub.on{background:var(--go);border-color:var(--go);color:#fff}.fc{min-height:150px;display:grid;place-items:center;text-align:center;font-size:20px;font-weight:600;padding:18px;border-radius:22px;background:linear-gradient(135deg,var(--so),var(--cd));border:1px solid var(--ln);cursor:pointer}.chp{padding:5px 12px;border-radius:99px;border:1px solid var(--ln);background:var(--so);color:inherit;font:inherit;font-size:12px;cursor:pointer}.chp.on{border-color:var(--go);color:var(--go)}</style>');
+let TH={};try{TH=JSON.parse(localStorage.getItem('adm2th')||'{}')}catch(e){}
+function applyTh(){const h=document.documentElement;TH.m&&TH.m!='auto'?h.dataset.th=TH.m:delete h.dataset.th;TH.a?h.dataset.ac=TH.a:delete h.dataset.ac;try{localStorage.setItem('adm2th',JSON.stringify(TH))}catch(e){}}applyTh();
+$('.hero').insertAdjacentHTML('afterbegin','<button class="bt" id="thb" data-thc="1" style="position:absolute;top:12px;right:14px;z-index:2;padding:3px 11px;background:#ffffff18;color:#fff;border-color:#ffffff30">◐</button>');
+nv.splice(2,0,['f','<svg viewBox="0 0 24 24"><path d="M3 7h14v12H3zM7 3h14v12"/></svg><span>কার্ড</span>']);
+/* auth + db */
+const FBD={k:'AIzaSyA83i1xdQ3sAljJtBf6sDHnokIQnJB3TfI',u:'https://admission-tracker-61d5e-default-rtdb.firebaseio.com'};
+CL=CL.c?{}:CL;CL.k=CL.k||FBD.k;CL.u=CL.u||FBD.u;let AU=null;const saveCL=()=>{try{localStorage.setItem('adm2cl',JSON.stringify(CL))}catch(e){}};
+async function login(em,pw){const d=await(await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+CL.k,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,password:pw,returnSecureToken:true})})).json();if(d.error)throw d.error.message;AU={id:d.idToken,uid:d.localId,exp:Date.now()+d.expiresIn*1000};CL.rt=d.refreshToken;CL.em=em;saveCL()}
+async function refresh(){const d=await(await fetch('https://securetoken.googleapis.com/v1/token?key='+CL.k,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(CL.rt)})).json();if(d.error)throw d.error.message;AU={id:d.id_token,uid:d.user_id,exp:Date.now()+d.expires_in*1000};CL.rt=d.refresh_token;saveCL()}
+const ep=async()=>{if(Date.now()>AU.exp-6e4)await refresh();return CL.u.replace(/\/$/,'')+'/users/'+AU.uid+'.json?auth='+AU.id};
+push=function(){if(!AU)return;clearTimeout(pt);pt=setTimeout(async()=>{try{const r=await fetch(await ep(),{method:'PUT',body:JSON.stringify(S)});st(r.ok?'✓ সিঙ্ক হয়েছে':'সিঙ্ক ব্যর্থ: Rules পাবলিশ করেছ?')}catch(e){st('সিঙ্ক ব্যর্থ')}},1200)};
+pull=async function(){if(!AU)return;try{const d=await(await fetch(await ep())).json();if(d&&d.ts>(S.ts||0)){S=d;S.sc=S.sc||{};S.h=S.h||[];S.bk=S.bk||[];S.nb=S.nb||[];S.fm=S.fm||{};try{localStorage.setItem('adm2',JSON.stringify(S))}catch(e){}R();st('✓ ক্লাউড থেকে ডাটা এসেছে')}else push()}catch(e){st('সংযোগ হয়নি')}};
+(async()=>{if(CL.rt){try{await refresh();pull()}catch(e){}}})();
+const _rR=rR;rR=function(){_rR();const o=a=>a==(TH.m||'auto')?'on':'',ac=a=>a==TH.a?'on':'';$('#app').firstElementChild.outerHTML=`<div class="cr"><b>☁️ ক্লাউড লগইন</b><div class="mu">${AU?'লগইন আছে: '+CL.em+' ✓ সব ডিভাইসে একই ডাটা পাবে।':'Firebase-এ বানানো ইমেইল ও পাসওয়ার্ড দিয়ে ঢোকো। পাসওয়ার্ড কোথাও সেভ হয় না।'}</div>${AU?'<div class="g" style="margin-top:8px"><button class="bt" data-lo="1">লগআউট</button></div>':`<div class="g" style="margin-top:8px"><input class="i" id="em" type="email" placeholder="ইমেইল" style="flex:1 1 100%"><input class="i" id="pw" type="password" placeholder="পাসওয়ার্ড" style="flex:1"><button class="bt pr" data-li="1">লগইন</button></div><details style="margin-top:8px"><summary class="mu">Firebase কনফিগ (দরকার হলে বদলাও)</summary><input class="i" id="fu" value="${CL.u}" style="width:100%;margin:6px 0"><input class="i" id="fk" value="${CL.k}" style="width:100%"></details>`}<div class="mu" id="cst" style="margin-top:6px"></div></div><div class="cr"><b>🎨 থিম</b><div class="g" style="margin:8px 0">${[['auto','অটো'],['light','লাইট'],['dark','ডার্ক']].map(x=>`<button class="chp ${o(x[0])}" data-tm="${x[0]}">${x[1]}</button>`).join('')}</div><div class="g">${[['','সোনালি'],['blue','নীল'],['green','সবুজ'],['rose','গোলাপি'],['violet','বেগুনি']].map(x=>`<button class="chp ${ac(x[0]||undefined)}" data-ac="${x[0]}">${x[1]}</button>`).join('')}</div></div>`};
+/* spaced revision */
+function rev(){const K=Object.keys(S.sc);K.forEach(k=>{S.sc[k]=S.sc[k].filter(t=>{if(!t.rid)return true;const p=t.rid.split('#'),z=S.sc[p[0]]&&S.sc[p[0]][p[1]];return t.d||(z&&z.d)})});
+K.forEach(k=>S.sc[k].forEach((t,i)=>{if(t.d&&t.ch&&!t.rv)[1,3,7].forEach((o,j)=>{const[y,m,d]=k.split('-').map(Number),dt=new Date(y,m-1,d+o),L=day(dt),rid=k+'#'+i+'#'+o;if(!L.some(x=>x.rid==rid))L.push({s:t.s,t:'🔁 রিভিশন '+bn(j+1)+': '+t.t,m:20,d:0,ch:t.ch,rv:1,rid})})}))}
+const _rT2=rT;rT=function(){rev();_rT2()};
+/* OMR */
+document.addEventListener('click',e=>{const x=e.target.closest('[data-go]');if(x){const k=x.dataset.go;window.OM=k==1?!!($('#to')&&$('#to').checked):(k==2?!!(T&&T.omr):null)}},true);
+const _rM2=rM;rM=function(){_rM2();const c=$('#app .cr');if(c&&!(T&&T.l))c.insertAdjacentHTML('beforeend','<label class="mu" style="display:block;margin-top:8px"><input type="checkbox" id="to"> OMR মোড (বৃত্ত ভরাট, সময়সীমা সহ)</label>')};
+const _rTest=rTest;rTest=function(){if(T.omr&&!T.done){$('#app').innerHTML=`<div class="cr"><div class="g" style="justify-content:space-between"><b>📄 OMR · ${NB[T.s]}</b><b id="om" class="ft" style="font-size:18px"></b></div>`+T.l.map((q,i)=>`<div class="q"><p>${bn(i+1)}. ${q.q}</p>${q.o.map((o,j)=>`<div class="mu">${'কখগঘ'[j]}) ${o}</div>`).join('')}<div class="g" style="margin-top:6px">${q.o.map((o,j)=>`<button class="bub ${T.a[i]==j?'on':''}" data-q="${i}" data-o="${j}">${'কখগঘ'[j]}</button>`).join('')}</div></div>`).join('')+'<button class="bt pr" data-go="4" style="margin-top:8px">জমা দাও</button></div>'}else _rTest()};
+document.addEventListener('click',e=>{const x=e.target.closest('[data-go]');if(x&&(x.dataset.go==1||x.dataset.go==2)&&T&&T.l&&window.OM!=null){T.omr=OM;if(OM)T.lim=Math.ceil(T.l.length*.65)*60;T.t0=Date.now();rTest()}});
+setInterval(()=>{if(T&&T.omr&&T.lim&&!T.done&&T.l){const l=Math.max(0,T.lim-Math.round((Date.now()-T.t0)/1000)),e=$('#om');if(e)e.textContent=bn(String(Math.floor(l/60)).padStart(2,'0')+':'+String(l%60).padStart(2,'0'));if(!l){fin();rTest()}}},1000);
+/* flashcards */
+const FC=[['p','গতির ১ম সমীকরণ','v = u + at'],['p','সরণের সূত্র','s = ut + ½at²'],['p','গতিশক্তি','½mv²'],['p','ওহমের সূত্র','V = IR'],['p','তরঙ্গবেগ','v = fλ'],['p','কুলম্বের সূত্র','F = kq₁q₂/r²'],['p','ফোটনের শক্তি','E = hf'],
+['c','pH এর সংজ্ঞা','pH = −log[H⁺]'],['c','আদর্শ গ্যাস সমীকরণ','PV = nRT'],['c','অ্যালকেনের সাধারণ সংকেত','CₙH₂ₙ'],['c','অ্যালকাইনের সাধারণ সংকেত','CₙH₂ₙ₋₂'],['c','ফ্যারাডের ১ম সূত্র','m = Z·I·t'],['c','মোলারিটি','দ্রবের মোল ÷ দ্রবণের লিটার'],
+['m','d/dx (xⁿ)','n·xⁿ⁻¹'],['m','∫ xⁿ dx','xⁿ⁺¹/(n+1) + C'],['m','দ্বিঘাত সমীকরণের মূলদ্বয়ের সমষ্টি','−b/a'],['m','মূলদ্বয়ের গুণফল','c/a'],['m','ⁿCᵣ','n! / (r!(n−r)!)'],['m','|a + ib|','√(a² + b²)'],
+['b','ক্যালভিন চক্র কোথায় ঘটে','ক্লোরোপ্লাস্টের স্ট্রোমায়'],['b','মাইটোকন্ড্রিয়ার কাজ','ATP উৎপাদন'],['b','দ্বিসংকর ক্রসের F₂ অনুপাত','৯:৩:৩:১'],['b','রক্ত জমাটে সাহায্য করে','অণুচক্রিকা (প্লাটিলেট)'],['b','ইনসুলিন তৈরি হয়','অগ্ন্যাশয়ের β-কোষে'],['b','ক্রসিং ওভার ঘটে','মিয়োসিসের প্রোফেজ-১ এ']];
+let FD={s:'all',d:null,f:0};
+function rF(){if(!FD.d)FD.d=sh(FC.filter(x=>FD.s=='all'||x[0]==FD.s));const c=FD.d[0];$('#app').innerHTML=`<div class="cr"><b>🃏 সূত্র ও ফ্ল্যাশকার্ড</b><div class="g" style="margin:8px 0">${[['all','সব'],['p','পদার্থ'],['c','রসায়ন'],['m','গণিত'],['b','জীব']].map(x=>`<button class="chp ${FD.s==x[0]?'on':''}" data-fs2="${x[0]}">${x[1]}</button>`).join('')}</div>${c?`<div class="fc" data-fl="1">${FD.f?c[2]:c[1]}</div><div class="mu" style="text-align:center;margin:6px 0">চাপলে উল্টাবে · বাকি ${bn(FD.d.length)}টি</div><div class="g" style="justify-content:center"><button class="bt" data-fk="0">আবার ↻</button><button class="bt pr" data-fk="1">জানি ✓</button></div>`:'<div class="mu" style="padding:20px;text-align:center">সব কার্ড শেষ 🎉</div><button class="bt pr" data-fs2="'+FD.s+'">আবার শুরু</button>'}</div>`}
+/* analytics add-ons */
+const _rA2=rA;rA=function(){_rA2();const now=Date.now(),W=6048e5,sm={p:0,m:0,c:0,b:0};for(let i=0;i<7;i++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);(S.sc[fmt(d)]||[]).forEach(x=>{if(x.d&&sm[x.s]!=null)sm[x.s]+=+x.m})}
+const A=S.h.filter(x=>x.ts>now-W),B=S.h.filter(x=>x.ts<=now-W&&x.ts>now-2*W),ac=h=>{const n=h.reduce((a,x)=>a+x.n,0);return n?Math.round(h.reduce((a,x)=>a+x.c,0)/n*100):null},acs={};['p','m','c','b'].forEach(k=>{const h=S.h.filter(x=>x.s==k),n=h.reduce((a,x)=>a+x.n,0);if(n>=5)acs[k]=h.reduce((a,x)=>a+x.c,0)/n});const wk=Object.keys(acs).sort((a,b)=>acs[a]-acs[b])[0],a1=ac(A),a0=ac(B);
+const bd=Object.keys(sm).map(k=>({l:NB[k],v:sm[k],t:sm[k]?bn((sm[k]/60).toFixed(1)):'',c:getComputedStyle(document.body).getPropertyValue(SB[k][1]).trim()||'#b8892b'}));
+const l5=S.h.slice(-5),n5=l5.reduce((a,x)=>a+x.n,0),est=n5?Math.max(0,l5.reduce((a,x)=>a+x.sc,0)/n5):null;S.tg=S.tg||{k:80,j:55};
+const tb=(l,tot,key)=>{const e=est==null?0:Math.round(est*tot*10)/10,p=Math.min(100,e/S.tg[key]*100);return `<div style="margin:10px 0"><div class="g" style="justify-content:space-between"><span>${l} (${bn(tot)})</span><span class="mu">লক্ষ্য <input class="i" type="number" data-tg="${key}" value="${S.tg[key]}" style="width:62px;padding:3px 6px"></span></div><div class="pb"><i style="width:${p}%"></i></div><div class="mu">আনুমানিক বর্তমান: <b>${est==null?'–':bn(e)}</b>${est==null?'':' · ঘাটতি '+bn(Math.max(0,Math.round((S.tg[key]-e)*10)/10))}</div></div>`};
+$('#app').insertAdjacentHTML('beforeend',`<div class="cr"><b>🎯 টার্গেট স্কোর</b><div class="mu">শেষ ৫ টেস্টের গড় (নেগেটিভ মার্কিং সহ) থেকে অনুমান</div>${tb('কৃষি',100,'k')}${tb('জগন্নাথ',72,'j')}</div><div class="cr"><b>📊 সাপ্তাহিক রিপোর্ট</b><div class="mu">গত ৭ দিনে বিষয়ভিত্তিক পড়া (ঘণ্টা)</div>${bars(bd)}<div style="margin-top:6px">এই সপ্তাহে <b>${bn(A.length)}</b>টি টেস্ট${a1!=null?', সঠিকের হার <b>'+bn(a1)+'%</b>':''}${a1!=null&&a0!=null?(a1>=a0?' (গত সপ্তাহের চেয়ে '+bn(a1-a0)+'% বেশি 📈)':' (গত সপ্তাহের চেয়ে '+bn(a0-a1)+'% কম 📉)'):''}।</div><div class="ex">${wk?'পরের সপ্তাহের জন্য: <b>'+NB[wk]+'</b> সবচেয়ে দুর্বল, রোজ আরও ১ ঘণ্টা ও বেশি MCQ দাও।':'দুর্বল বিষয় বোঝার জন্য প্রতি বিষয়ে কমপক্ষে ৫টি প্রশ্ন সমাধান করো।'}</div></div>`)};
+/* handlers */
+document.addEventListener('click',async e=>{const g=s=>e.target.closest(s);let x;
+if(g('[data-thc]')){const o=['auto','light','dark'];TH.m=o[(o.indexOf(TH.m||'auto')+1)%3];applyTh();if(V=='r')R();return}
+if(x=g('[data-tm]')){TH.m=x.dataset.tm;applyTh();R();return}
+if(x=g('[data-ac]')){TH.a=x.dataset.ac;applyTh();R();return}
+if(x=g('[data-li]')){CL.u=$('#fu').value.trim();CL.k=$('#fk').value.trim();st('লগইন হচ্ছে...');try{await login($('#em').value.trim(),$('#pw').value);await pull();R();st('✓ লগইন সফল')}catch(er){st('ব্যর্থ: '+er+' (API key/ইমেইল/পাসওয়ার্ড দেখো)')}return}
+if(g('[data-lo]')){AU=null;delete CL.rt;saveCL();R();return}
+if(x=g('[data-fs2]')){FD={s:x.dataset.fs2,d:null,f:0};rF();return}
+if(g('[data-fl]')){FD.f=FD.f?0:1;rF();return}
+if(x=g('[data-fk]')){const c=FD.d.shift();if(x.dataset.fk=='0')FD.d.push(c);FD.f=0;rF()}});
+document.addEventListener('change',e=>{const k=e.target.dataset.tg;if(k){S.tg[k]=+e.target.value||0;sv();rA()}});
+
+/* ===== v4: presets, premium UI, custom cards ===== */
+document.head.insertAdjacentHTML('beforeend','<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@600;800&display=swap" rel="stylesheet">');
+const PRL=[['ivory','আইভরি','#f3eee4','#ffffffd9','#12203f','#6c7186','#e7dfcd','#f1ead9','#b07d1f','#34498f','#0d1736','#060b1e','#0d1736','#2a3f87','#e6bb6226'],
+['royal','রয়্যাল নেভি','#070d1f','#111b3acc','#eef1fa','#98a2c0','#1f2d57','#16224a','#e6bb62','#34498f','#0d1736','#060b1e','#0d1736','#2a3f87','#e6bb6226'],
+['emerald','পান্না','#04120e','#0b2019cc','#e8f7f0','#8fb5a6','#17382d','#0f2a21','#4fe0a0','#1d7a5a','#0a3b2c','#03140f','#0a3b2c','#1d7a5a','#4fe0a026'],
+['rose','সানসেট রোজ','#fbeef0','#fffafad9','#3a1224','#8b6672','#f0d3da','#fbe1e7','#c2325f','#e0457b','#8e1f4c','#4a0f2a','#8e1f4c','#e0457b','#e0457b22'],
+['violet','মিডনাইট ভায়োলেট','#0c0a1f','#17133acc','#efeaff','#a79fcf','#2c2559','#1f1a47','#b69cff','#5b3fd6','#2a1b78','#0d0830','#2a1b78','#6a4ae0','#b69cff26'],
+['ocean','সাগর','#eaf3f8','#ffffffd9','#0c2a3e','#5f7d90','#cfe2ec','#dcecf4','#0a7fb5','#1b8fc4','#0b4a6e','#06283d','#0b4a6e','#1b8fc4','#0a7fb533'],
+['graphite','গ্রাফাইট','#0d0d0f','#18181bcc','#f4f4f5','#a1a1aa','#2a2a30','#1f1f24','#f5c542','#3f3f46','#18181b','#09090b','#27272a','#52525b','#f5c54220']];
+const PT={};PRL.forEach(p=>PT[p[0]]=p);
+document.head.insertAdjacentHTML('beforeend','<style>'+PRL.map(p=>`:root[data-pr=${p[0]}]{--bg:${p[2]};--cd:${p[3]};--ink:${p[4]};--mu:${p[5]};--ln:${p[6]};--so:${p[7]};--go:${p[8]};--hA:${p[9]};--hB:${p[10]};--hC:${p[11]};--gA:${p[12]};--gB:${p[13]};--gl:${p[14]};color-scheme:${/^#0/.test(p[2])?'dark':'light'}}`).join('')+
+`body{background:radial-gradient(60% 35% at 100% 0,var(--gl),transparent),radial-gradient(50% 35% at 0 45%,var(--gl),transparent),var(--bg)}
+.hero{background:radial-gradient(90% 120% at 100% 0,var(--hA),var(--hB) 55%,var(--hC))}.hero:before{animation:fl 9s ease-in-out infinite alternate}@keyframes fl{to{transform:translate(-26px,22px) scale(1.12)}}
+.hero h1,.ft,.st b,.cd b,.ring b{font-family:'Noto Serif Bengali','Hind Siliguri',serif}
+.bt.pr,nav button.on{background:linear-gradient(135deg,var(--gA),var(--gB));color:#fff}nav button.on{box-shadow:0 8px 20px -8px var(--gB);transform:translateY(-2px)}
+.cr{position:relative}.cr:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,var(--go),transparent 38%,transparent 68%,var(--go));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.4;pointer-events:none}
+.cr>b:first-child{letter-spacing:.01em}.cr{box-shadow:var(--sh),inset 0 1px 0 #ffffff14}
+main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s}main>*:nth-child(4){animation-delay:.15s}main>*:nth-child(5){animation-delay:.2s}main>*:nth-child(n+6){animation-delay:.25s}
+.row:hover{transform:translateY(-1px)}.sp{font-style:normal;font-size:10px;padding:1px 8px;border-radius:99px;background:var(--k);color:#fff;white-space:nowrap;flex:none}.ck:active{animation:pop .3s}@keyframes pop{50%{transform:scale(1.35)}}
+#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-90px);background:linear-gradient(135deg,var(--gA),var(--gB));color:#fff;padding:10px 18px;border-radius:99px;box-shadow:var(--sh);transition:.45s;z-index:30;font-size:14px;max-width:90%;text-align:center}#toast.on{transform:translate(-50%,0)}
+.sws{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.sw{height:64px;border-radius:16px;border:2px solid transparent;color:#fff;font:inherit;font-size:11.5px;display:flex;align-items:flex-start;padding:7px 9px;cursor:pointer;text-shadow:0 1px 3px #0009;text-align:left;transition:.2s}.sw.on{border-color:var(--go);box-shadow:0 0 0 3px var(--gl),0 8px 18px -8px #000a;transform:scale(1.04)}
+.fc{display:grid;gap:8px}.fc img{max-width:100%;max-height:300px;border-radius:12px;margin:auto}</style>`);
+function toast(m){let t=$('#toast');if(!t){document.body.insertAdjacentHTML('beforeend','<div id="toast"></div>');t=$('#toast')}t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2800)}
+applyTh=function(){const h=document.documentElement;delete h.dataset.th;delete h.dataset.ac;let p=TH.p;if(!PT[p])p=matchMedia('(prefers-color-scheme: dark)').matches?'royal':'ivory';h.dataset.pr=p;try{localStorage.setItem('adm2th',JSON.stringify(TH))}catch(e){}};applyTh();
+const themeCard=()=>`<div class="cr"><b>🎨 থিম</b><div class="mu">পুরো অ্যাপের রঙ, হিরো, বাটন ও পটভূমি বদলে যাবে</div><div class="sws"><button class="sw ${!TH.p?'on':''}" data-pr="" style="background:linear-gradient(135deg,#34498f 0 50%,#f3eee4 50%)">অটো</button>${PRL.map(p=>`<button class="sw ${TH.p==p[0]?'on':''}" data-pr="${p[0]}" style="background:linear-gradient(135deg,${p[9]} 0 50%,${p[2]} 50%)">${p[1]}</button>`).join('')}</div></div>`;
+const _rR3=rR;rR=function(){_rR3();const c=[...$('#app').children].find(x=>x.textContent.includes('🎨'));if(c)c.outerHTML=themeCard()};
+hdr=function(){const L=day(cur),t=L.reduce((a,x)=>a+ +x.m,0),d=L.filter(x=>x.d).reduce((a,x)=>a+ +x.m,0),p=t?d/t:0,hr=new Date().getHours();$('#rg').style.strokeDashoffset=214*(1-p);$('#rp').textContent=bn(Math.round(p*100))+'%';
+$('.hero h1').innerHTML=(hr<5?'শুভ রাত্রি 🌙':hr<12?'শুভ সকাল ☀️':hr<16?'শুভ দুপুর 🌤':hr<19?'শুভ বিকাল 🌇':'শুভ সন্ধ্যা 🌙')+'<br><span style="font-size:14px;font-weight:400;color:#c3cbe6;font-family:Hind Siliguri,sans-serif">আজ '+bn((d/60).toFixed(1))+' / '+bn((t/60).toFixed(1))+' ঘণ্টা শেষ</span>';
+$('#sk').innerHTML='🔥 ধারাবাহিক <b>'+bn(streak())+' দিন</b> · আজ ফোকাস <b>'+bn(S.fm[fmt(new Date(new Date().setHours(0,0,0,0)))]||0)+' মিনিট</b>';if(p>=1&&(window.LP||0)<1)toast('🎉 আজকের সব কাজ শেষ! দারুণ!');window.LP=p};
+const _rT3=rT;rT=function(){_rT3();const L=day(cur);document.querySelectorAll('#app .row').forEach((r,i)=>{const x=L[i];if(x&&!r.querySelector('.sp'))r.querySelector('input[type=text]').insertAdjacentHTML('beforebegin','<i class="sp">'+SB[x.s][0]+'</i>')})};
+/* custom flashcards */
+let CI='';
+function cmp(f,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.65))};im.src=r.result};r.readAsDataURL(f)}
+rF=function(){S.cf=S.cf||[];if(!FD.d)FD.d=sh(FC.concat(S.cf.map(c=>[c.s,c.f,c.b,c.im,c.id])).filter(x=>FD.s=='all'||x[0]==FD.s));const c=FD.d[0];
+$('#app').innerHTML=`<div class="cr"><b>🃏 সূত্র ও ফ্ল্যাশকার্ড</b><div class="g" style="margin:8px 0">${[['all','সব'],['p','পদার্থ'],['c','রসায়ন'],['m','গণিত'],['b','জীব']].map(x=>`<button class="chp ${FD.s==x[0]?'on':''}" data-fs2="${x[0]}">${x[1]}</button>`).join('')}</div>${c?`<div class="fc" data-fl="1">${FD.f?(c[3]?`<img src="${c[3]}">`:'')+(c[2]?'<div>'+c[2].replace(/\n/g,'<br>')+'</div>':''):(c[1]||'📷 ছবির কার্ড (চাপো)')}</div><div class="mu" style="text-align:center;margin:6px 0">চাপলে উল্টাবে · বাকি ${bn(FD.d.length)}টি${c[4]?' · নিজের কার্ড':''}</div><div class="g" style="justify-content:center"><button class="bt" data-fk="0">আবার ↻</button><button class="bt pr" data-fk="1">জানি ✓</button>${c[4]?`<button class="bt" data-cd="${c[4]}">🗑</button>`:''}</div>`:'<div class="mu" style="padding:20px;text-align:center">সব কার্ড শেষ 🎉</div><button class="bt pr" data-fs2="'+FD.s+'">আবার শুরু</button>'}</div>
+<div class="cr"><b>＋ নিজের কার্ড বানাও</b><div class="mu">সামনে প্রশ্ন বা সূত্রের নাম, পেছনে উত্তর লেখো বা খাতার ছবি তোলো।</div><div class="g" style="margin-top:8px"><select id="cs"><option value="p">পদার্থ</option><option value="c">রসায়ন</option><option value="m">গণিত</option><option value="b">জীব</option></select><input class="i" id="cf1" placeholder="সামনে (প্রশ্ন/নাম)" style="flex:1"></div><textarea id="cf2" placeholder="পেছনে (সূত্র/উত্তর), ঐচ্ছিক" style="margin-top:8px;height:70px"></textarea><div class="g" style="margin-top:8px"><input type="file" id="cfi" accept="image/*" style="font-size:12px;flex:1"><button class="bt pr" data-cf="1">সেভ</button></div><div class="mu" id="cim"></div></div>`};
+document.addEventListener('change',e=>{if(e.target.id=='cfi'&&e.target.files[0])cmp(e.target.files[0],u=>{CI=u;$('#cim').textContent='✓ ছবি নেওয়া হয়েছে (সংকুচিত)'})});
+document.addEventListener('click',e=>{const g=s=>e.target.closest(s);let x;
+if(g('[data-thc]')){e.stopPropagation();const o=['',...PRL.map(p=>p[0])];TH.p=o[(o.indexOf(TH.p||'')+1)%o.length];applyTh();toast('থিম: '+(TH.p?PT[TH.p][1]:'অটো'));if(V=='r')R();return}
+if(g('[data-k]')){try{navigator.vibrate&&navigator.vibrate(12)}catch(er){}}},true);
+document.addEventListener('click',e=>{const g=s=>e.target.closest(s);let x;
+if(x=g('[data-pr]')){TH.p=x.dataset.pr;applyTh();R();return}
+if(g('[data-cf]')){const f=$('#cf1').value.trim(),b=$('#cf2').value.trim();if(!f&&!b&&!CI){toast('কিছু লিখো বা ছবি দাও');return}S.cf=S.cf||[];S.cf.push({id:Date.now(),s:$('#cs').value,f,b,im:CI});CI='';sv();FD.d=null;toast('✓ কার্ড যোগ হয়েছে');rF();return}
+if(x=g('[data-cd]')){S.cf=S.cf.filter(c=>c.id!=x.dataset.cd);FD.d=FD.d.filter(c=>c[4]!=x.dataset.cd);sv();rF()}});
+applyTh();R();
+</script>
